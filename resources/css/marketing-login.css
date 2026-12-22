@@ -1,0 +1,70 @@
+/* The public login preview shares marketing tokens and does not style application forms. */
+.marketing-login[aria-current="page"] { color:var(--marketing-blue); }
+.marketing-login-page { padding-block:2rem 4rem; background:radial-gradient(ellipse at 10% 30%,#e8f1ff,transparent 55%),#f3f7fc; }
+.login-back { display:inline-flex; align-items:center; gap:.55rem; color:#52647a; text-decoration:none; font-size:.875rem; font-weight:500; margin-bottom:1.5rem; }
+.login-back .marketing-icon { transform:rotate(180deg); width:18px; height:18px; }
+.login-back:hover { color:#2864dc; }
+.login-shell { display:grid; grid-template-columns:.85fr 1.15fr; max-width:1100px; margin-inline:auto; border:1px solid #dce6f3; border-radius:22px; overflow:hidden; box-shadow:0 20px 60px rgb(17 44 74 / 9%); background:#fff; }
+.login-brand-panel { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; gap:3rem; overflow:hidden; padding:2.7rem 2.3rem; background:radial-gradient(ellipse at 15% 20%,#234f7b,transparent 65%),linear-gradient(150deg,#112c4a,#103c50); color:#fff; }
+.login-brand-panel .brand { color:#fff; width:fit-content; }
+.login-brand-panel .brand-mark { color:#6ed6cc; width:34px; height:34px; }
+.login-brand-panel .brand-name { font-size:2rem; }
+.marketing-site .login-brand-panel h2 { color:#fff; font-size:clamp(1.8rem,2.6vw,2.25rem); line-height:1.3; margin-bottom:1.2rem; }
+.login-brand-panel__copy>p { font-size:1rem; line-height:1.85; color:#c5d9eb; margin:0; }
+.login-brand-panel__copy ul { list-style:none; padding:0; margin:1.7rem 0 0; display:grid; gap:1rem; }
+.login-brand-panel__copy li { display:flex; align-items:start; gap:.7rem; color:#d8e8f5; font-size:.875rem; line-height:1.7; }
+.login-brand-panel__copy li .marketing-icon { flex:0 0 19px; width:19px; height:19px; color:#6ed6cc; margin-top:3px; }
+.login-brand-panel__note>p { margin:.8rem 0 0; color:#afc7dd; font-size:.8125rem; line-height:1.8; }
+.login-brand-panel .marketing-development { background:rgb(255 255 255 / 4%); border-color:#456884; color:#d8e8f5; }
+.login-brand-panel__leaf { position:absolute; right:-70px; bottom:10px; width:300px; height:300px; opacity:.07; color:#a3e0dc; z-index:-1; transform:rotate(-15deg); }
+.login-card { min-width:0; padding:2.7rem clamp(1.5rem,4vw,3rem); }
+.login-card>.marketing-eyebrow { margin-bottom:.7rem; }
+.marketing-site .login-card h1 { font-size:clamp(1.8rem,2.6vw,2.2rem); line-height:1.25; max-width:none; margin:0 0 .65rem; font-weight:750; }
+.login-card__intro { color:#60728a; font-size:.9375rem; line-height:1.7; margin-bottom:1.5rem; }
+.login-preview-notice { padding:.9rem 1rem; margin-bottom:1.5rem; border:1px solid #d6e6fb; border-radius:10px; background:#f0f6ff; }
+.login-preview-notice strong { display:block; color:#28538c; font-size:.8125rem; font-weight:650; }
+.login-preview-notice p { margin:.3rem 0 0; font-size:.8125rem; line-height:1.7; color:#526f96; }
+.login-card .form-label { font-size:.875rem; color:#294567; }
+.login-card .form-control { min-height:50px; font-size:.9375rem; border-color:#d5e1ef; padding:.8rem 1rem; }
+.login-card .form-control::placeholder { color:#7a8aa0; }
+.login-card .form-control:focus { border-color:#2864dc; box-shadow:0 0 0 .2rem rgb(40 100 220 / 12%); outline-color:#2864dc; }
+.login-password-field { position:relative; }
+.login-password-field .form-control { padding-right:6rem; }
+.login-password-toggle { position:absolute; right:.45rem; top:50%; transform:translateY(-50%); border:0; padding:.4rem .55rem; border-radius:6px; color:#2864dc; background:transparent; font-size:.8125rem; font-weight:600; }
+.login-password-toggle:hover { background:#e8f1ff; }
+.login-password-toggle:disabled { opacity:.5; cursor:not-allowed; }
+.login-form-options { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7rem; margin:1.2rem 0 1.5rem; }
+.login-form-options .form-check { margin:0; }
+.login-form-options .form-check-label { font-size:.8125rem; color:#52647a; }
+.login-form-options .form-check-input { border-color:#9aafca; }
+.login-form-options .form-check-input:checked { background-color:#2864dc; border-color:#2864dc; }
+.login-form-options a,.login-register a,.login-help a { color:#2864dc; font-size:.8125rem; font-weight:550; text-decoration:none; }
+.login-form-options a:hover,.login-register a:hover,.login-help a:hover { text-decoration:underline; }
+.login-card .login-submit { width:100%; min-height:50px; }
+.login-feedback,.login-noscript { margin:1rem 0 0; padding:.9rem; border-radius:8px; background:#fff7e8; color:#79591d; font-size:.8125rem; line-height:1.8; }
+.login-register { margin:1.3rem 0 0; text-align:center; font-size:.875rem; line-height:1.8; color:#60728a; }
+.login-register a { display:inline-block; margin-left:.3rem; }
+.login-help { border-top:1px solid #e2e9f1; margin-top:1.5rem; padding-top:.8rem; }
+.login-help details { padding-block:.45rem; color:#60728a; font-size:.8125rem; }
+.login-help summary { cursor:pointer; width:fit-content; font-weight:500; }
+.login-help details p { margin:.65rem 0; font-size:.8125rem; line-height:1.8; }
+.login-help a { display:inline-flex; align-items:center; gap:.4rem; }
+.login-help a .marketing-icon { width:17px; height:17px; }
+.login-help details:target { outline:2px solid #b4cef3; outline-offset:5px; border-radius:5px; }
+@media (max-width:991.98px) {
+    .login-shell { grid-template-columns:minmax(0,1fr); max-width:620px; }
+    .login-brand-panel { flex-direction:row; align-items:center; gap:1rem; padding:1.6rem 2rem; }
+    .login-brand-panel__copy,.login-brand-panel__note>p { display:none; }
+    .login-brand-panel__leaf { width:140px; height:140px; right:5px; bottom:-50px; }
+    .login-card { padding:2rem; }
+}
+@media (max-width:575.98px) {
+    .marketing-login-page { padding-block:1.5rem 2.5rem; }
+    .login-shell { border-radius:15px; }
+    .login-brand-panel { display:none; }
+    .login-card { padding:1.6rem 1.3rem; }
+    .marketing-site .login-card h1 { font-size:1.75rem; }
+    .login-card .form-control { font-size:1rem; }
+    .login-form-options { gap:.8rem; }
+    .login-help details p,.login-preview-notice p { font-size:.8125rem; }
+}

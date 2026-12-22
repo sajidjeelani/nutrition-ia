@@ -1,0 +1,2 @@
+<div {{ $attributes->class(['marketing-processing']) }} role="group" aria-label="{{ __('marketing_pages.how.flow_title') }}">@foreach(__('marketing_pages.how.flow') as $label)<div><span class="marketing-icon-tile"><x-marketing.icon :name="['mic', 'wave', 'spark', 'notes'][$loop->index]" /></span><strong>{{ $label }}</strong></div>@unless($loop->last)<x-marketing.icon name="arrow" class="marketing-processing__arrow" />@endunless @endforeach</div>
+

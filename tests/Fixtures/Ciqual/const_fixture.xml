@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot>
+  <!-- TEST FIXTURE — NOT CIQUAL DATA -->
+  <CONST><const_code>1</const_code><const_nom_fr>Protéines (g/100 g)</const_nom_fr><const_nom_eng>Protein (g/100 g)</const_nom_eng><code_INFOODS>PROCNT</code_INFOODS></CONST>
+  <CONST><const_code>2</const_code><const_nom_fr>Sodium (mg/100 g)</const_nom_fr><const_nom_eng>Sodium (mg/100 g)</const_nom_eng><code_INFOODS>NA</code_INFOODS></CONST>
+  <CONST><const_code>3</const_code><const_nom_fr>Sel (g/100 g)</const_nom_fr><const_nom_eng>Salt (g/100 g)</const_nom_eng></CONST>
+  <CONST><const_code>4</const_code><const_nom_fr>Énergie (kcal/100 g)</const_nom_fr><const_nom_eng>Energy (kcal/100 g)</const_nom_eng></CONST>
+  <CONST><const_code>5</const_code><const_nom_fr>Énergie (kJ/100 g)</const_nom_fr><const_nom_eng>Energy (kJ/100 g)</const_nom_eng></CONST>
+  <CONST><const_code>6</const_code><const_nom_fr>Vitamine K (µg/100 g)</const_nom_fr><const_nom_eng>Vitamin K (µg/100 g)</const_nom_eng></CONST>
+</dataroot>

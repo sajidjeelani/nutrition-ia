@@ -1,0 +1,89 @@
+/* Match the navy/teal sidebar in the public product preview. */
+.nutrition-layout {
+    --nutrition-sidebar-bg:#112c4a;
+    --nutrition-sidebar-text:#c0d1e6;
+    --nutrition-sidebar-active:#244870;
+    --nutrition-sidebar-accent:#51c6bd;
+}
+.nutrition-layout .nutrition-sidebar {
+    height:100dvh;
+    min-height:0;
+    padding:1.5rem .8rem;
+    overflow:hidden;
+    border-right:0;
+    background:var(--nutrition-sidebar-bg);
+    color:var(--nutrition-sidebar-text);
+    scrollbar-color:var(--nutrition-sidebar-active) transparent;
+}
+.nutrition-layout .nutrition-sidebar .workspace-brand {
+    flex-shrink:0;
+    gap:.35rem;
+    min-height:48px;
+    margin:0 .6rem 1.75rem;
+    padding:0;
+    color:#fff;
+}
+.nutrition-layout .nutrition-sidebar .brand-name { color:#fff; font-size:1.65rem; font-weight:800; letter-spacing:-.055em; }
+.nutrition-layout .nutrition-sidebar .brand-mark { width:28px; height:28px; color:#5ad0c5; }
+.nutrition-layout .nutrition-sidebar .brand-dot { color:var(--nutrition-sidebar-accent); }
+.nutrition-layout .nutrition-sidebar .workspace-nav {
+    display:flex;
+    flex-direction:column;
+    flex:1 1 auto;
+    gap:.4rem;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+    scrollbar-color:var(--nutrition-sidebar-active) transparent;
+}
+.nutrition-layout .nutrition-sidebar .workspace-nav__link {
+    flex-shrink:0;
+    gap:.75rem;
+    min-height:46px;
+    padding:.7rem .8rem;
+    border-radius:8px;
+    color:var(--nutrition-sidebar-text);
+    font-size:.875rem;
+    font-weight:400;
+    line-height:1.5;
+    white-space:normal;
+}
+.nutrition-layout .nutrition-sidebar .workspace-nav__link:hover { background:rgb(255 255 255 / 7%); color:#fff; }
+.nutrition-layout .nutrition-sidebar .workspace-nav__link.is-active {
+    background:var(--nutrition-sidebar-active);
+    color:#fff;
+    font-weight:600;
+    box-shadow:inset 2px 0 var(--nutrition-sidebar-accent);
+}
+.nutrition-layout .nutrition-sidebar .workspace-nav__icon,
+.nutrition-layout .nutrition-sidebar .workspace-nav__link.is-active .workspace-nav__icon {
+    flex:0 0 20px;
+    width:20px;
+    height:20px;
+    border-radius:0;
+    background:transparent;
+    color:inherit;
+}
+.nutrition-layout .nutrition-sidebar .workspace-nav__icon .ui-icon { width:20px; height:20px; }
+.nutrition-layout .nutrition-sidebar .workspace-sidebar__bottom { flex-shrink:0; gap:1rem; padding-top:1.5rem; }
+.nutrition-layout .nutrition-sidebar__profile { display:flex; align-items:center; gap:.65rem; min-width:0; min-height:44px; padding:.35rem .5rem; border-radius:8px; color:#c4d3e5; font-size:.8125rem; text-decoration:none; }
+.nutrition-layout .nutrition-sidebar__profile:hover { background:rgb(255 255 255 / 7%); color:#fff; }
+.nutrition-layout .nutrition-sidebar__profile .ui-avatar { flex-shrink:0; width:36px; height:36px; background:#e5f3f2; color:#105c64; }
+.nutrition-layout .nutrition-sidebar__profile-name { overflow-wrap:anywhere; }
+.nutrition-layout .nutrition-sidebar .language-switch { margin:0 .5rem; border-color:rgb(192 209 230 / 22%); background:transparent; }
+.nutrition-layout .nutrition-sidebar .language-switch a { color:var(--nutrition-sidebar-text); }
+.nutrition-layout .nutrition-sidebar .language-switch a:hover { background:rgb(255 255 255 / 7%); color:#fff; }
+.nutrition-layout .nutrition-sidebar .language-switch a[aria-current] { background:var(--nutrition-sidebar-active); color:#fff; }
+.nutrition-layout .nutrition-sidebar :focus-visible { outline:2px solid #70d8cd; outline-offset:-2px; }
+@media(min-width:768px) {
+    .nutrition-layout.is-sidebar-collapsed .nutrition-sidebar .workspace-brand { justify-content:center; margin-inline:0; }
+    .nutrition-layout.is-sidebar-collapsed .nutrition-sidebar .brand-name,
+    .nutrition-layout.is-sidebar-collapsed .nutrition-sidebar__profile-name { display:none; }
+    .nutrition-layout.is-sidebar-collapsed .nutrition-sidebar__profile { justify-content:center; padding-inline:0; }
+    .nutrition-layout.is-sidebar-collapsed .nutrition-sidebar .workspace-nav__link { padding-inline:.5rem; }
+}
+@media(max-width:767.98px) {
+    .nutrition-layout .nutrition-sidebar { width:min(290px,86vw); }
+    .nutrition-layout .nutrition-sidebar .workspace-nav__link { min-height:46px; }
+}

@@ -1,0 +1,2 @@
+<x-ui.card :title="__('patients.documents_title')" :subtitle="__('patients.document_help')"><div class="patient-document-list">@foreach(__('patients.document_names') as $document)<div><span class="patient-icon-tile"><x-ui.icon name="file" /></span><div><strong>{{ $document }}</strong><span>{{ __('patients.document_format') }}</span></div><x-ui.button variant="outline-primary" data-patient-preview="document" :disabled="true">{{ __('patients.document_preview') }}</x-ui.button></div>@endforeach</div></x-ui.card>
+

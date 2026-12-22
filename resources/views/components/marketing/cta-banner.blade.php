@@ -1,0 +1,3 @@
+@props(['title' => null, 'description' => null])
+<section class="marketing-final-cta"><div class="container"><div class="marketing-final-cta__inner"><div><p class="marketing-eyebrow">{{ __('marketing_pages.shared.cta_kicker') }}</p><h2>{{ $title ?? __('marketing_pages.shared.cta_title') }}</h2><p>{{ $description ?? __('marketing_pages.shared.cta_copy') }}</p></div><a class="btn btn-light" href="{{ route('locale.home', ['locale' => app()->getLocale()]) }}#early-access">{{ __('marketing_pages.shared.cta_label') }} <x-marketing.icon name="arrow" /></a><x-marketing.icon name="leaf" class="marketing-cta-leaf" /></div></div></section>
+

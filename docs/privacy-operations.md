@@ -1,0 +1,77 @@
+# Patient rights, portal closure and support operations
+
+20 November 2026. **Technical workflow foundation — SUBJECT TO LEGAL/DPO REVIEW.** This is neither a determination that a right applies to a particular record nor a GDPR/HDS certification. See [retention matrix](production/data-retention-matrix.md), [DPIA inputs](dpia-inputs.md), [account security](production/account-security.md), [runtime](production/distributed-runtime.md), [backup/recovery](production/backup-and-monitoring.md) and [incident response](production/incident-response.md).
+
+## CNIL review and unresolved decisions
+
+Official sources accessed **20 November 2026** (publication dates on these pages vary; access date does not imply they were newly published):
+
+- [Rights overview](https://www.cnil.fr/fr/passer-laction/les-droits-des-personnes-sur-leurs-donnees): rights vary with processing context and lawful basis; the controller must explain the request process. Applicability is a human review, not a software default.
+- [Responding to access requests](https://www.cnil.fr/fr/repondre-une-demande-de-droit-dacces): scope, third-party rights and proportionate identity assessment matter. An authenticated account is a signal, not universal proof. Do not request identity documents systematically; this milestone stores none. General response periods and health-record-specific communication rules differ; counsel must select the applicable procedure/time limits. The software records dates but does not claim to calculate a legally sufficient deadline or manage all correspondence.
+- [Health-data information](https://www.cnil.fr/fr/traitement-de-donnees-de-sante-comment-informer-les-personnes-concernees): information should be understandable and adapted to the people concerned. Controller/processor roles and practice-specific notices must be confirmed before launch.
+- [Preparing rights workflows](https://www.cnil.fr/fr/preparer-lexercice-des-droits-des-personnes): authenticate sensitive operations and trace actions. This foundation implements secure intake and review; it is not a substitute for all organizational procedures.
+- [Rectification](https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-de-rectification-corriger-vos-informations): corrections to inaccurate/incomplete data need appropriate processing. Existing clinical/account correction workflows retain provenance; privacy controllers do not overwrite clinical bodies.
+- [Erasure](https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-leffacement-supprimer-vos-donnees-en-ligne): erasure is a request whose conditions/exceptions need review, not a universal immediate deletion entitlement. No clinical erasure is implemented.
+- [Restriction](https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-la-limitation-du-traitement-geler-lutilisation-de-vos-donnees): requests can concern temporary processing limitations. This phase records/reviews them; it does not implement or purport to satisfy a clinical restriction automatically.
+- [Portability](https://www.cnil.fr/fr/comprendre-mes-droits/le-droit-la-portabilite-obtenir-et-reutiliser-une-copie-de-vos-donnees): portability has a narrower contextual scope than access and can use machine-readable formats. The JSON package here is a reviewed patient-facing copy, not an automatic full clinical disclosure or a blanket portability determination.
+
+Before production the responsible practice, Sève operations and counsel/DPO must approve roles, notices, contact, authority/representatives/minors procedures, applicable deadlines/escalation and response delivery, clinical disclosure categories/third-party redaction, evidence retention/holds, and reopening policy. Do not invent a named DPO or legal basis. `PRIVACY_CONTACT_NAME`/`PRIVACY_CONTACT_EMAIL` default empty; `PRIVACY_CONTACT_REQUIRED=true` makes missing/invalid contact a production safety gap when policy requires it. No external email or attachment is sent.
+
+## Data model and workflow
+
+Additive migration 000011 creates `data_rights_requests`, append-only `data_rights_events`, and `privacy_exports`. Public request/export UUIDs follow the existing project convention. Composite FKs bind request/event/export ownership to patient AND practice. User references, source, timestamps, identity/reviewer/assignment, decision/reason/reference and optimistic version are retained. Explanations/internal notes are encrypted using Laravel casts, limited to 500 characters and escaped in Blade. No clinical bodies are automatically copied into a case, no identity upload, and free text is excluded from audit metadata/session flashing. Staff must keep notes minimal; a text limit cannot prevent someone typing health data.
+
+Bounded types: access, export, rectification, restriction, erasure_review, account_closure, objection_review, other_privacy. Reasons are bounded review codes, not legal conclusions. Repeated submissions remain distinct evidence records. Rate limits: 12 requests/user/hour, 12 export attempts/staff/hour, short password/action/download limits using the shared native limiter. Contact the practice if a request cannot be submitted; limits do not make a legal decision.
+
+| From | Permitted next stage |
+|---|---|
+| submitted | identity_verification_required, under_review, cancelled |
+| identity_verification_required | under_review, cancelled |
+| under_review | waiting_for_information, approved, partially_approved, rejected |
+| waiting_for_information | under_review |
+| approved / partially_approved | processing |
+| processing | completed |
+| completed / rejected / cancelled | Terminal; no reopen endpoint |
+
+Staff may start review before identity is confirmed, including rejection when identity cannot be verified. Approval/partial approval and execution require explicit staff verification. Assignment is only to an active owner/admin membership/user in the same practice. Verification records staff/time; logged-in patient status is never silently equated with staff verification. Waiting-for-information communication is handled through the practice's separately approved channel; no new messaging service was added.
+
+`RightsWorkflow` enforces roles, ownership, transitions, transaction/row locks and version checks. Invalid/stale commands fail 409 rather than replaying. SQLite tests exercise competing snapshots/idempotence and rollback; they do **not** prove real parallel MySQL lock behavior or production load. Requests can be cancelled by their patient only before review/processing; cancellation preserves evidence. Rectification completion records a bounded reference to an ordinary authorized correction, not the correction itself. Approved erasure reviews cannot be completed as if deletion had occurred. Restriction/objection processing references record external review work; no clinical hide/freeze engine exists.
+
+## Authorization, pages and support
+
+Patient: `/{fr|en}/patient/privacy`, own request history/details, intake and eligible cancellation. Staff: `/{fr|en}/practice/privacy`, case details, assignment, verification, decision and execution. Owner/admin only; ordinary practitioners are denied even if they can clinically see that patient. Scoped lookups return no cross-practice or cross-patient case/export. Existing active-account, active membership/practice, patient portal, auth.session and staff identity/MFA middleware remain in force. Request pages/downloads use private/no-store and no-referrer headers.
+
+`/practice/privacy/support` displays only name, portal/account state, verification/MFA yes/no, latest invitation status, last login and case count. No secret/token/raw clinical fields are projected to the support view. No impersonation, account-login-as, fake DPO role, broad support ticket engine or unrelated clinical feature was introduced. A future privacy-role separation requires a separate permission review.
+
+## Portal closure versus other lifecycle concepts
+
+- Security suspension is an operational access restriction; existing suspension/reactivation controls remain.
+- Voluntary closure is the distinct existing string `Patient.portal_status=closed`; no enum/schema conversion or immediate User deletion.
+- Patient/practice archival controls care-record availability through existing policies; it is not account closure.
+- A privacy restriction case is a review workflow; it does not itself change any care record/processing flag.
+
+Closure needs an approved/partially approved account_closure request, explicit identity/reviewer evidence, owner/admin, fresh password confirmation, explicit checkbox and bounded completion reference. Inside one transaction it locks the case/patient, closes portal access, rotates remember token, revokes pending portal invitations/trusted-device rows/reset tokens and existing export metadata, completes the request and writes required audit evidence. No Patient/User/consultation/plan/document/consent/history row is deleted. Existing portal sessions are signed out on their next protected request; login/reset/old invitation cannot restore access. Normal practitioner access to retained records remains.
+
+There is **no reopening endpoint** for closed accounts. Generic suspension reactivation refuses a closed account. A future separately approved practice procedure must establish authority, retained identity link, security review and new consent/access evidence before reopening. Closed patients must use the practice's approved contact channel for further rights requests; keeping them logged in to this portal would defeat closure. If a legal/retention hold is introduced later, erasure execution must consult it explicitly; this phase never erases records and contains no hold engine.
+
+## Export data map and delivery
+
+`ExportRegistry` is the central disclosure boundary. Staff explicitly select categories after review. Intended categories: account name/email/locale, demographic/contact fields, own submitted check-in dates/status/comments, patient-visible goals from approved plans, approved patient plan projection, approved patient-copy nutrition-care-plan/consultation-summary documents, minimized consent type/status/dates, and privacy-request public reference/type/status/decision code/timestamps. Unrelated practice data, internal case decision notes and database IDs are not dumped. Even plan shared_note is excluded conservatively.
+
+Internal practitioner notes, unapproved documents, transcripts, raw documentation, full professional records and third-party data remain **LEGAL/PROFESSIONAL REVIEW REQUIRED**, outside automated generation. Credentials/hashes/MFA secrets/recovery codes/trusted tokens/reset/invitation hashes, APP_KEY/provider keys, raw logs and audit IP HMACs are always excluded. A full access response may need additional reviewed information outside this package. Category selection is recorded in the artifact metadata. JSON `export_version=1`, generated timestamp, practice name, public patient reference, categories, scope and review-required codes are stable machine-readable output, not SQL dumps. Requests exceeding the per-category bound (500 records) or 5 MB JSON limit fail without silently truncating; arrange a separately reviewed process.
+
+Generation locks the request and patient and safely reuses an unexpired artifact of exactly the same scope. Downloads and closure use the same request → patient → artifact lock order; submission revalidates the active patient under lock. Different scope while an artifact is live is rejected for explicit re-review. Bytes are encrypted with Laravel Crypt, stored at server UUID filenames on dedicated non-public `privacy` local disk, `storage/app/private/privacy-exports`. No patient filename, public URL, custom cryptography or email attachment. Short-lived signed download links (10 minutes) bind the authenticated viewer public ID, request and artifact. Every download rechecks scope, state, active account, expiry/revocation and a password confirmation within five minutes bound to the account security stamp; enrolled staff also need existing MFA proof. Then required audit succeeds before streamDownload emits plaintext JSON. Only the authenticated recipient's browser receives plaintext; no permanent download URL.
+
+Artifact expiry is configurable 1–24 hours (`PRIVACY_EXPORT_HOURS`); expired/revoked artifacts are denied immediately even before disk cleanup. Private metadata/history remains. `privacy:prune-exports --dry-run` inventories counts only; without dry-run it removes expired/revoked files and marks successfully pruned metadata. It refuses unsafe disk/root/serve/visibility configuration. Old orphan UUID artifacts from a failed process/outer transaction are removed after the maximum 24-hour lifetime; unknown names/subdirectories are not touched. Cleanup failure emits only a bounded SafeLog category/count and exit 1, never falsely marks deletion. No schedule is enabled; operational retention approval/monitoring is still required.
+
+Multi-instance readiness now also requires `PRIVACY_SHARED_STORAGE_REVIEWED=true` and a reviewed private shared volume at the dedicated path before routing traffic. No shared volume was provisioned. Do not solve missing files with a public disk or silent per-node fallback. APP_KEY custody/key versions affect encrypted case notes and artifacts. Disk deletion does not immediately erase infrastructure backup copies: backup encryption, TTL, restore suppression and approved hold/deletion ledger handling remain separate production decisions. Request/evidence retention remains null/LEGAL REVIEW REQUIRED in `config/retention.php`; no case/audit evidence cleanup was added.
+
+## Audit and failure guarantees
+
+Required actions: privacy.request_submitted/viewed/assigned, identity_verified, decision_recorded, export_generated/downloaded, account_closed, request_completed, plus bounded stage/cancellation/support events. Actor, practice/patient and public resource reference flow through the existing allowlisted AuditLogger. No case text/export contents in metadata. Changes/history/audit share transactions; failure rolls back closure/decision and removes a newly written file where possible, with orphan cleanup as crash recovery. Downloads fail closed before any bytes. Privacy history model refuses update/delete; this application safeguard is not administrator-proof database immutability. Export cleanup never deletes case/audit evidence. The existing approved future audit policy must account for holds and these new events before any production pruning.
+
+## Focused browser closure checklist
+
+Use fictional data only. Patient: submit access/export, correction and closure requests; view history; cancel an eligible request. Staff owner/admin: queue → assign → identity verification → review/decision → generate selected synthetic export after fresh confirmation → complete a separate fictional closure case after explicit confirmation. Verify closed login/reset/old invitation denial and preserved clinical records. Keep/delete synthetic artifact through the authorized private cleanup process; never email/download real patient data for QA.
+
+Inspect patient index/detail/form and staff queue/detail/support/decision/download controls at **1440, 768, 390**, in FR and EN; check wrapping, focus, no horizontal document overflow, navigation and language switching. Backend integration tests cannot replace this visual matrix. The report records actual browser/tool availability rather than treating server-render assertions as browser evidence.

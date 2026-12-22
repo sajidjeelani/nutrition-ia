@@ -1,0 +1,12 @@
+@extends('layouts.patients')
+@section('workspace-title', __('patients.profile'))
+@php($fullName = $patient['first_name'].' '.$patient['last_name'])
+
+@section('patient-content')
+<x-ui.breadcrumbs :items="[['label' => __('layouts.nav_dashboard'), 'url' => route('preview.nutritionist', ['locale' => app()->getLocale()])], ['label' => __('patients.title'), 'url' => route('preview.patients.index', ['locale' => app()->getLocale()])], ['label' => $fullName]]" />
+<div class="patient-profile-heading"><div class="patient-profile-identity"><x-ui.avatar :name="$fullName" /><div><p class="eyebrow">{{ __('patients.profile_subtitle') }}</p><h1>{{ $fullName }}</h1><div class="patient-profile-contact"><span>{{ $patient['email'] }}</span><span>{{ $patient['phone'] }}</span><x-ui.badge :variant="$patient['status'] === 'active' ? 'teal' : ($patient['status'] === 'followup' ? 'sand' : 'navy')" dot>{{ __('patients.'.$patient['status']) }}</x-ui.badge></div></div></div><div class="patient-profile-actions"><a class="btn btn-outline-primary" href="{{ route('preview.appointments.create', ['locale' => app()->getLocale(), 'patient' => $patient['id']]) }}"><x-ui.icon name="calendar" />{{ __('appointments.new') }}</a><a class="btn btn-outline-primary" href="{{ route('preview.patients.edit', ['locale' => app()->getLocale(), 'patient' => $patient['id']]) }}"><x-ui.icon name="edit" />{{ __('patients.edit') }}</a><a class="btn btn-primary" href="{{ route('preview.consultations.create', ['locale' => app()->getLocale(), 'patient' => $patient['id']]) }}"><x-ui.icon name="plus" />{{ __('patients.new_consultation') }}</a></div></div>
+
+<ul class="nav patient-profile-tabs" role="tablist" aria-label="{{ __('patients.profile') }}">@foreach(__('patients.tabs') as $key => $label)<li class="nav-item" role="presentation"><button class="nav-link {{ $loop->first ? 'active' : '' }}" id="patient-tab-{{ $key }}" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#patient-panel-{{ $key }}" aria-controls="patient-panel-{{ $key }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}">{{ $label }}</button></li>@endforeach</ul>
+<div class="tab-content patient-profile-content">@foreach(__('patients.tabs') as $key => $label)<section class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="patient-panel-{{ $key }}" role="tabpanel" aria-labelledby="patient-tab-{{ $key }}" tabindex="0">@include('pages.patients.tabs.'.$key)</section>@endforeach</div>
+@endsection
+

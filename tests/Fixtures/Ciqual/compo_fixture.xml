@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot>
+  <!-- TEST FIXTURE — NOT CIQUAL DATA -->
+  <COMPO><alim_code>900001</alim_code><const_code>1</const_code><teneur>3,12</teneur><min>1,1</min><max>4</max><code_confiance>C</code_confiance><source_code>1</source_code></COMPO>
+  <COMPO><alim_code>900001</alim_code><const_code>2</const_code><teneur>0</teneur><source_code>1</source_code></COMPO>
+  <COMPO><alim_code>900001</alim_code><const_code>3</const_code><teneur>&lt;0,01</teneur><source_code>1</source_code></COMPO>
+  <COMPO><alim_code>900001</alim_code><const_code>4</const_code><teneur>26</teneur></COMPO>
+  <COMPO><alim_code>900001</alim_code><const_code>5</const_code><teneur>107</teneur></COMPO>
+  <COMPO><alim_code>900001</alim_code><const_code>6</const_code><teneur>10,75</teneur></COMPO>
+  <COMPO><alim_code>900002</alim_code><const_code>1</const_code><teneur>5,2</teneur><source_code>1</source_code></COMPO>
+  <COMPO><alim_code>900002</alim_code><const_code>2</const_code><teneur>traces</teneur></COMPO>
+  <COMPO><alim_code>900002</alim_code><const_code>3</const_code><teneur>-</teneur></COMPO>
+  <COMPO><alim_code>900002</alim_code><const_code>4</const_code><teneur>30</teneur></COMPO>
+  <COMPO><alim_code>900002</alim_code><const_code>5</const_code><teneur>125</teneur></COMPO>
+</dataroot>

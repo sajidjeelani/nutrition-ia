@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot>
+  <!-- TEST FIXTURE — NOT CIQUAL DATA -->
+  <ALIM><alim_code>900001</alim_code><alim_grp_code>01</alim_grp_code><alim_ssgrp_code>0102</alim_ssgrp_code><alim_ssssgrp_code>010203</alim_ssssgrp_code><alim_nom_fr>Épinards</alim_nom_fr><alim_nom_eng>Spinach fixture</alim_nom_eng><alim_nom_sci>Fixture</alim_nom_sci><facteur_jones>6,25</facteur_jones></ALIM>
+  <ALIM><alim_code>900002</alim_code><alim_grp_code>01</alim_grp_code><alim_ssgrp_code>0102</alim_ssgrp_code><alim_ssssgrp_code/><alim_nom_fr>Épinards cuits</alim_nom_fr><alim_nom_eng/></ALIM>
+</dataroot>

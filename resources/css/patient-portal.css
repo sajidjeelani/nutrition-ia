@@ -1,0 +1,23 @@
+.portal-shell { min-height:100vh; background:var(--color-background, #f7f9f8); color:var(--color-text, #243746); }
+.portal-header { background:#fff; border-bottom:1px solid var(--color-border,#dde5ec); }
+.portal-header .brand { font-size:1.75rem; }
+.portal-nav { background:#fff; border-bottom:1px solid #dde5ec; }
+.portal-nav__items { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); }
+.portal-nav__items a { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:991.98px) { .portal-nav__items { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:575.98px) { .portal-nav__items { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.portal-nav a { flex:1; text-align:center; padding:1rem .5rem; color:#526579; text-decoration:none; border-bottom:3px solid transparent; font-weight:600; }
+.portal-nav a.is-active { color:#168a82; border-color:#168a82; background:#f2faf8; }
+.portal-main { padding-top:2.5rem; padding-bottom:3rem; max-width:1160px; }
+.portal-main h1 { max-width:none; font-size:clamp(1.8rem,4vw,2.4rem); letter-spacing:-.035em; line-height:1.2; }
+.portal-main h2 { font-size:1.3rem; line-height:1.4; }
+.portal-heading { margin-bottom:2rem; }
+.portal-main .card { background:#fff; border:1px solid #dde5ec; border-radius:1.25rem; box-shadow:0 8px 30px #17324d05; min-width:0; }
+.portal-auth { max-width:520px; margin:1.5rem auto; padding:clamp(1.25rem,4vw,2.5rem); }
+.portal-footer { color:#718096; font-size:.85rem; padding-bottom:2rem; text-align:center; }
+.portal-access-panel { min-width:0; overflow-wrap:anywhere; }
+.portal-main .clinical-preserved-text { white-space:pre-wrap; overflow-wrap:anywhere; }
+.portal-main textarea { resize:vertical; }
+.portal-checkin-card .portal-checkin-food { color:#526579; margin:0 0 1.25rem; line-height:1.5; }
+.portal-checkin-card .portal-checkin-goal { max-width:72ch; line-height:1.5; margin-bottom:1.25rem; }
+@media(max-width:575.98px) { .portal-main { padding-top:1.5rem; } .portal-nav a { font-size:.85rem; padding:.9rem .25rem; } .portal-header .container { flex-wrap:wrap; } .portal-main .p-4 { padding:1.25rem!important; } }

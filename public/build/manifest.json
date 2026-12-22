@@ -1,0 +1,122 @@
+{
+  "_jquery-CbzS8guM.js": {
+    "file": "assets/jquery-CbzS8guM.js",
+    "name": "jquery"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DL68TmGq.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/appointments.css": {
+    "file": "assets/appointments-B7zVa8Aw.css",
+    "src": "resources/css/appointments.css",
+    "isEntry": true,
+    "name": "appointments",
+    "names": [
+      "appointments.css"
+    ]
+  },
+  "resources/css/consultations.css": {
+    "file": "assets/consultations-0eAZt52V.css",
+    "src": "resources/css/consultations.css",
+    "isEntry": true,
+    "name": "consultations",
+    "names": [
+      "consultations.css"
+    ]
+  },
+  "resources/css/help.css": {
+    "file": "assets/help-CozvE8Zm.css",
+    "src": "resources/css/help.css",
+    "isEntry": true,
+    "name": "help",
+    "names": [
+      "help.css"
+    ]
+  },
+  "resources/css/marketing.css": {
+    "file": "assets/marketing-CsJI0z-g.css",
+    "src": "resources/css/marketing.css",
+    "isEntry": true,
+    "name": "marketing",
+    "names": [
+      "marketing.css"
+    ]
+  },
+  "resources/css/patient-engagement.css": {
+    "file": "assets/patient-engagement-D2aOOeNW.css",
+    "src": "resources/css/patient-engagement.css",
+    "isEntry": true,
+    "name": "patient-engagement",
+    "names": [
+      "patient-engagement.css"
+    ]
+  },
+  "resources/css/patients.css": {
+    "file": "assets/patients-DJ1tLt0h.css",
+    "src": "resources/css/patients.css",
+    "isEntry": true,
+    "name": "patients",
+    "names": [
+      "patients.css"
+    ]
+  },
+  "resources/css/poc-voice-patient.css": {
+    "file": "assets/poc-voice-patient-CHO27d0C.css",
+    "src": "resources/css/poc-voice-patient.css",
+    "isEntry": true,
+    "name": "poc-voice-patient",
+    "names": [
+      "poc-voice-patient.css"
+    ]
+  },
+  "resources/css/voice-note.css": {
+    "file": "assets/voice-note-FmV6-EhP.css",
+    "src": "resources/css/voice-note.css",
+    "isEntry": true,
+    "name": "voice-note",
+    "names": [
+      "voice-note.css"
+    ]
+  },
+  "resources/fonts/inter-latin.woff2": {
+    "file": "assets/inter-latin-Dx4kXJAl.woff2",
+    "src": "resources/fonts/inter-latin.woff2"
+  },
+  "resources/fonts/plus-jakarta-sans-latin.woff2": {
+    "file": "assets/plus-jakarta-sans-latin-eXO_dkmS.woff2",
+    "src": "resources/fonts/plus-jakarta-sans-latin.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BVCNNFUr.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_jquery-CbzS8guM.js"
+    ]
+  },
+  "resources/js/poc-voice-patient.js": {
+    "file": "assets/poc-voice-patient-Bkk7BXiw.js",
+    "name": "poc-voice-patient",
+    "src": "resources/js/poc-voice-patient.js",
+    "isEntry": true,
+    "imports": [
+      "_jquery-CbzS8guM.js"
+    ]
+  },
+  "resources/js/voice-note.js": {
+    "file": "assets/voice-note-Hnh-uTD5.js",
+    "name": "voice-note",
+    "src": "resources/js/voice-note.js",
+    "isEntry": true,
+    "imports": [
+      "_jquery-CbzS8guM.js"
+    ]
+  }
+}

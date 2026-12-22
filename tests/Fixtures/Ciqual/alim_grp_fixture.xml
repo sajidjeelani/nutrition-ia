@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dataroot>
+  <!-- TEST FIXTURE — NOT CIQUAL DATA -->
+  <ALIM_GRP><alim_grp_code>01</alim_grp_code><alim_ssgrp_code>0102</alim_ssgrp_code><alim_ssssgrp_code>010203</alim_ssssgrp_code><alim_grp_nom_fr>Légumes fictifs</alim_grp_nom_fr><alim_grp_nom_eng>Fixture vegetables</alim_grp_nom_eng><alim_ssgrp_nom_fr>Feuilles</alim_ssgrp_nom_fr><alim_ssgrp_nom_eng>Leaves</alim_ssgrp_nom_eng><alim_ssssgrp_nom_fr>Feuilles fraîches</alim_ssssgrp_nom_fr><alim_ssssgrp_nom_eng>Fresh leaves</alim_ssssgrp_nom_eng></ALIM_GRP>
+</dataroot>

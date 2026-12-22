@@ -1,0 +1,20 @@
+<?php
+
+// Fictional UI fixtures only. No database, persistence, or clinical records.
+return [
+    'patients' => [
+        ['id' => 'lea-martin', 'first_name' => 'Léa', 'last_name' => 'Martin', 'birth_date' => '1991-04-17', 'status' => 'active', 'last_consultation' => '2026-10-28', 'next_appointment' => '2026-11-18T10:30', 'email' => 'lea.martin@example.test', 'phone' => '00 00 00 00 01', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'nora-petit', 'first_name' => 'Nora', 'last_name' => 'Petit', 'birth_date' => '1986-07-09', 'status' => 'followup', 'last_consultation' => '2026-10-22', 'next_appointment' => '2026-11-19T11:00', 'email' => 'nora.petit@example.test', 'phone' => '00 00 00 00 02', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'alex-moreau', 'first_name' => 'Alex', 'last_name' => 'Moreau', 'birth_date' => '1994-02-12', 'status' => 'active', 'last_consultation' => '2026-10-26', 'next_appointment' => '2026-11-20T14:00', 'email' => 'alex.moreau@example.test', 'phone' => '00 00 00 00 03', 'language' => 'en', 'weight' => 68, 'height' => 165],
+        ['id' => 'camille-robert', 'first_name' => 'Camille', 'last_name' => 'Robert', 'birth_date' => '1988-09-23', 'status' => 'active', 'last_consultation' => '2026-10-20', 'next_appointment' => '2026-11-23T09:00', 'email' => 'camille.robert@example.test', 'phone' => '00 00 00 00 04', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'sarah-lefebvre', 'first_name' => 'Sarah', 'last_name' => 'Lefebvre', 'birth_date' => '1996-06-14', 'status' => 'archived', 'last_consultation' => '2026-09-14', 'next_appointment' => null, 'email' => 'sarah.lefebvre@example.test', 'phone' => '00 00 00 00 05', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'julien-roux', 'first_name' => 'Julien', 'last_name' => 'Roux', 'birth_date' => '1983-12-05', 'status' => 'followup', 'last_consultation' => '2026-10-12', 'next_appointment' => null, 'email' => 'julien.roux@example.test', 'phone' => '00 00 00 00 06', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'emma-garnier', 'first_name' => 'Emma', 'last_name' => 'Garnier', 'birth_date' => '1990-08-26', 'status' => 'active', 'last_consultation' => '2026-10-30', 'next_appointment' => '2026-11-24T10:00', 'email' => 'emma.garnier@example.test', 'phone' => '00 00 00 00 07', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'thomas-fournier', 'first_name' => 'Thomas', 'last_name' => 'Fournier', 'birth_date' => '1985-03-19', 'status' => 'active', 'last_consultation' => '2026-10-19', 'next_appointment' => '2026-11-25T15:00', 'email' => 'thomas.fournier@example.test', 'phone' => '00 00 00 00 08', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'ines-leroy', 'first_name' => 'Inès', 'last_name' => 'Leroy', 'birth_date' => '1997-11-02', 'status' => 'followup', 'last_consultation' => '2026-10-15', 'next_appointment' => '2026-11-26T11:30', 'email' => 'ines.leroy@example.test', 'phone' => '00 00 00 00 09', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'hugo-marchand', 'first_name' => 'Hugo', 'last_name' => 'Marchand', 'birth_date' => '1989-05-08', 'status' => 'archived', 'last_consultation' => '2026-08-24', 'next_appointment' => null, 'email' => 'hugo.marchand@example.test', 'phone' => '00 00 00 00 10', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'alice-perrin', 'first_name' => 'Alice', 'last_name' => 'Perrin', 'birth_date' => '1993-01-30', 'status' => 'active', 'last_consultation' => '2026-10-27', 'next_appointment' => '2026-11-27T09:30', 'email' => 'alice.perrin@example.test', 'phone' => '00 00 00 00 11', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+        ['id' => 'noe-dubois', 'first_name' => 'Noé', 'last_name' => 'Dubois', 'birth_date' => '1995-10-10', 'status' => 'active', 'last_consultation' => '2026-10-21', 'next_appointment' => '2026-11-30T14:30', 'email' => 'noe.dubois@example.test', 'phone' => '00 00 00 00 12', 'language' => 'fr', 'weight' => 68, 'height' => 165],
+    ],
+];
+

@@ -1,0 +1,2 @@
+<div class="patient-two-column"><x-ui.card :title="__('patients.notes_title')" :subtitle="__('patients.note_label')"><p class="patient-note-text">{{ __('patients.mock.notes') }}</p><p class="patient-caption mb-0"><x-patients.date :value="$patient['last_consultation']" /></p></x-ui.card><x-ui.card><x-ui.empty-state :title="__('patients.ai_title')" :description="__('patients.ai_copy')" /></x-ui.card></div>
+

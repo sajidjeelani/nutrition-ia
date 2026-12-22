@@ -1,0 +1,2 @@
+@props(['value' => 0, 'label' => null, 'tone' => 'teal'])
+<div {{ $attributes->class(['ui-progress']) }}><div class="d-flex justify-content-between small mb-2"><span>{{ $label }}</span><span>{{ $value }}%</span></div><div class="progress" role="progressbar" aria-label="{{ $label }}" aria-valuenow="{{ $value }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar ui-progress__bar ui-progress__bar--{{ $tone }}" style="width: {{ min(100, max(0, $value)) }}%"></div></div></div>

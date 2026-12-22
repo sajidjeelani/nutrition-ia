@@ -1,0 +1,2 @@
+@props(['name', 'label', 'accept' => null, 'hint' => null, 'multiple' => false, 'disabled' => false])
+<div {{ $attributes->class(['mb-3', 'ui-field']) }}><label for="{{ $name }}" class="form-label">{{ $label }}</label><input id="{{ $name }}" name="{{ $name }}" class="form-control ui-file" type="file" @if($accept) accept="{{ $accept }}" @endif @multiple($multiple) @disabled($disabled)>@if($hint)<div class="form-text">{{ $hint }}</div>@endif</div>
